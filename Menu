@@ -1,0 +1,307 @@
+<!doctype html>
+
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Serendipia - Menú</title>
+  <style>
+    :root{--accent:#20c997;--accent-2:#ff7b6b;--bg:#ffffff;--card:#f7fcfb;--text:#0f172a}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#fbfff9 0%, #f0fbff 100%);color:var(--text);-webkit-font-smoothing:antialiased}
+    header{padding:28px 20px 8px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:22px;box-shadow:0 6px 18px rgba(32,201,151,0.18)}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:#556;opacity:0.95}
+    nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px}
+    .btn{background:white;border:1px solid rgba(15,23,42,0.06);padding:8px 12px;border-radius:999px;font-weight:600;cursor:pointer}
+    .container{padding:10px 18px 80px;max-width:980px;margin:0 auto}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+    .category{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .category h2{margin:0;font-size:16px}
+    .items{display:grid;gap:10px}
+    .item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.4));border:1px solid rgba(15,23,42,0.03)}
+    .thumb{width:74px;height:62px;border-radius:8px;flex:0 0 74px;background-size:cover;background-position:center}
+    .meta{flex:1}
+    .meta h3{margin:0;font-size:15px}
+    .meta p{margin:6px 0 0;font-size:13px;color:#556}
+    .prices{text-align:right;min-width:110px}
+    .prices small{display:block;color:#667}
+    .price{font-weight:800;font-size:16px}
+    .navlist{display:flex;gap:8px;flex-wrap:wrap}
+    footer{position:fixed;left:0;right:0;bottom:0;padding:10px;background:rgba(255,255,255,0.9);backdrop-filter:blur(6px);box-shadow:0 -10px 24px rgba(16,24,40,0.04);display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .qr-wrap{display:flex;align-items:center;gap:12px}
+    .qr{width:72px;height:72px;border-radius:8px;background:#fff;border:1px solid rgba(15,23,42,0.04);display:flex;align-items:center;justify-content:center}
+    .actions{display:flex;gap:8px}
+    .whatsapp{background:linear-gradient(90deg,#25D366,#1DA851);color:white;padding:10px 14px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+    .download{background:transparent;border:1px solid rgba(15,23,42,0.06);padding:10px 12px;border-radius:10px;font-weight:700}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .badge{background:rgba(0,0,0,0.04);padding:6px 10px;border-radius:999px;font-weight:700}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,#e6f3f2,transparent);margin:12px 0;border-radius:2px}
+    /* small helper */
+    .subtle{font-size:13px;color:#667}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">SN</div>
+      <div>
+        <h1>Serendipia</h1>
+        <p class="lead">Bar • Drinks &amp; Snacks — Menú interactivo</p>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="btn" onclick="openWhatsApp()">Reservar / Pedir (WhatsApp)</button>
+    </div>
+  </header>  <nav>
+    <div class="navlist">
+      <button class="btn" onclick="scrollToCategory('tragos')">Tragos</button>
+      <button class="btn" onclick="scrollToCategory('por-licor')">Por licor</button>
+      <button class="btn" onclick="scrollToCategory('frappes')">Frappés</button>
+      <button class="btn" onclick="scrollToCategory('malteadas')">Malteadas</button>
+      <button class="btn" onclick="scrollToCategory('chamoyadas')">Chamoyadas</button>
+      <button class="btn" onclick="scrollToCategory('snacks')">Snacks</button>
+    </div>
+  </nav>  <main class="container">
+    <div class="grid">
+      <section>
+        <div id="tragos" class="card">
+          <div class="category"><h2>Tragos — ½ litro $55 · 1 litro $100</h2><div class="subtle">Selecciona una categoría arriba o desplázate</div></div><div class="divider"></div>
+
+      <div class="items">
+        <!-- Mojitos grouped -->
+        <div class="item">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1562059390-a761a0847689?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div>
+          <div class="meta">
+            <h3>Mojito (Clásico)</h3>
+            <p>Base de ron blanco, hierbabuena, lima y azúcar. Sabores: frutos rojos / mango / fresa</p>
+          </div>
+          <div class="prices"><small>½ • 1</small><div class="price">$55 / $100</div></div>
+        </div>
+
+        <div class="item">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1505250469679-203ad9ced0cb?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div>
+          <div class="meta"><h3>Daiquiri</h3><p>Ron, limón y jarabe simple — clásico refrescante.</p></div>
+          <div class="prices"><small>½ • 1</small><div class="price">$55 / $100</div></div>
+        </div>
+
+        <div class="item">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1544025162-d76694265947?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div>
+          <div class="meta"><h3>Cuba Libre</h3><p>Ron, cola y lima — simple y efectivo.</p></div>
+          <div class="prices"><small>½ • 1</small><div class="price">$55 / $100</div></div>
+        </div>
+
+        <div class="item">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1505577058444-a3dab60f9a2c?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div>
+          <div class="meta"><h3>Piña Colada</h3><p>Ron, piña y crema de coco — textura aterciopelada.</p></div>
+          <div class="prices"><small>½ • 1</small><div class="price">$55 / $100</div></div>
+        </div>
+
+        <div class="item">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1582719478185-4b0a0d2be1f1?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div>
+          <div class="meta"><h3>Punch de Ron Caribeño</h3><p>Mezcla tropical, cítricos y especias.</p></div>
+          <div class="prices"><small>½ • 1</small><div class="price">$55 / $100</div></div>
+        </div>
+
+        <div class="item">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1551024709-8f23befc6f87?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div>
+          <div class="meta"><h3>Drink — Frutos Rojos / Mango / Fresa</h3><p>Versiones frutales con base de ron.</p></div>
+          <div class="prices"><small>½ • 1</small><div class="price">$55 / $100</div></div>
+        </div>
+
+        <!-- Whisky -->
+        <div class="item">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1506806732259-39c2d0268443?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div>
+          <div class="meta"><h3>Whisky Sour</h3><p>Whisky, limón y jarabe — clásico equilibrado.</p></div>
+          <div class="prices"><small>½ • 1</small><div class="price">$55 / $100</div></div>
+        </div>
+
+        <div class="item">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1517959105829-0b61f4b6e406?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div>
+          <div class="meta"><h3>Old Fashioned</h3><p>Whisky, azúcar y amargos — intenso y aromático.</p></div>
+          <div class="prices"><small>½ • 1</small><div class="price">$55 / $100</div></div>
+        </div>
+
+        <div class="item">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1564758866819-7c7c5c7c3d1b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div>
+          <div class="meta"><h3>Mint Julep / Jack Honey</h3><p>Fresco con menta — ideal en tardes calurosas.</p></div>
+          <div class="prices"><small>½ • 1</small><div class="price">$55 / $100</div></div>
+        </div>
+
+        <!-- Brandy -->
+        <div class="item">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1521190497554-6f7f0d0b6a7b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div>
+          <div class="meta"><h3>Cóctel Zombie</h3><p>Base fuerte y frutal — versión intensa con brandy.</p></div>
+          <div class="prices"><small>½ • 1</small><div class="price">$55 / $100</div></div>
+        </div>
+
+        <div class="item">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1526318472351-c75fcf070e60?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div>
+          <div class="meta"><h3>Entre Sábanas</h3><p>Trago suave y aromático a base de brandy.</p></div>
+          <div class="prices"><small>½ • 1</small><div class="price">$55 / $100</div></div>
+        </div>
+
+        <!-- Ginebra -->
+        <div class="item">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1556740738-b6a63e27c4df?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div>
+          <div class="meta"><h3>Tom Collins</h3><p>Ginebra, limón y soda — refrescante y burbujeante.</p></div>
+          <div class="prices"><small>½ • 1</small><div class="price">$55 / $100</div></div>
+        </div>
+
+        <div class="item">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1551782450-a2132b4ba21d?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div>
+          <div class="meta"><h3>Martini Clásico</h3><p>Ginebra y vermut — elegante y seco.</p></div>
+          <div class="prices"><small>½ • 1</small><div class="price">$55 / $100</div></div>
+        </div>
+
+        <div class="item">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div>
+          <div class="meta"><h3>Orange Blossom / Medias de Ceda</h3><p>Variantes florales y cítricas con base de ginebra.</p></div>
+          <div class="prices"><small>½ • 1</small><div class="price">$55 / $100</div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="por-licor" class="card" style="margin-top:16px">
+      <div class="category"><h2>Tragos por tipo de licor</h2><div class="subtle">Explora por ron, whisky, brandy y ginebra</div></div>
+      <div class="divider"></div>
+      <div class="items">
+        <div class="item"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div><div class="meta"><h3>RON</h3><p>Mojitos, Daiquiri, Cuba Libre, Piña Colada, Punch, Drinks frutales</p></div><div class="prices"><div class="price">½ $55 · 1 $100</div></div></div>
+        <div class="item"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1541542684-4b6f3bd0b183?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div><div class="meta"><h3>WHISKY</h3><p>Whisky Sour, Old Fashioned, Mint Julep / Jack Honey, Club Soda</p></div><div class="prices"><div class="price">½ $55 · 1 $100</div></div></div>
+        <div class="item"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1482192505345-5655af888cc4?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div><div class="meta"><h3>BRANDY</h3><p>Cóctel Zombie, Entre Sábanas, Brandy (Smash)</p></div><div class="prices"><div class="price">½ $55 · 1 $100</div></div></div>
+        <div class="item"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1464347744102-11db6282f854?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div><div class="meta"><h3>GINEBRA</h3><p>Tom Collins, Martini, Orange Blossom, Medias de Ceda</p></div><div class="prices"><div class="price">½ $55 · 1 $100</div></div></div>
+      </div>
+    </div>
+
+    <!-- Frappes / Malteadas / Chamoyadas -->
+    <div id="frappes" class="card" style="margin-top:16px">
+      <div class="category"><h2>Frappés</h2><div class="subtle">Solo una medida</div></div>
+      <div class="divider"></div>
+      <div class="items">
+        <div class="item"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1497032205916-ac775f0649ae?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div><div class="meta"><h3>Frappe (Café)</h3><p>Una porción fría y cremosa.</p></div><div class="prices"><div class="price">$55</div></div></div>
+        <div class="item"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1563805042-7684c019e1cb?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div><div class="meta"><h3>Frappe (Cereza / Frutos Rojos / Fresa / Mango / Tamarindo)</h3><p>Opciones frutales deliciosas.</p></div><div class="prices"><div class="price">$55</div></div></div>
+      </div>
+    </div>
+
+    <div id="malteadas" class="card" style="margin-top:16px">
+      <div class="category"><h2>Malteadas — Una medida</h2><div class="subtle">Taro / Chocolate Blanco / Galleta / Chocolate / Vainilla</div></div>
+      <div class="divider"></div>
+      <div class="items">
+        <div class="item"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1505575592363-3f84b2b2b4c8?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div><div class="meta"><h3>Malteadas</h3><p>Sabores: Taro, Chocolate Blanco, Galleta, Chocolate, Vainilla</p></div><div class="prices"><div class="price">$60</div></div></div>
+      </div>
+    </div>
+
+    <div id="chamoyadas" class="card" style="margin-top:16px">
+      <div class="category"><h2>Chamoyadas — Una medida</h2><div class="subtle">Fresa / Frutos Rojos / Mango</div></div>
+      <div class="divider"></div>
+      <div class="items">
+        <div class="item"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1583336662019-7a623a6c9e8f?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div><div class="meta"><h3>Chamoyadas</h3><p>Fresa, Frutos Rojos y Mango — toque picante y dulce.</p></div><div class="prices"><div class="price">$50</div></div></div>
+      </div>
+    </div>
+
+    <div id="snacks" class="card" style="margin-top:16px">
+      <div class="category"><h2>Snacks</h2><div class="subtle">Para acompañar tus tragos</div></div>
+      <div class="divider"></div>
+      <div class="items">
+        <div class="item"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1585238342028-6c5055a74d66?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div><div class="meta"><h3>Papas a la Francesa</h3><p>Porción clásica.</p></div><div class="prices"><div class="price">$40</div></div></div>
+        <div class="item"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1601924582975-0b0fd6c5f0f4?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=600&q=60')"></div><div class="meta"><h3>Nachos</h3><p>Con queso y jalapeños (opcional).</p></div><div class="prices"><div class="price">$35</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h3>Información rápida</h3>
+      <p class="subtle">Precios uniformes: ½ litro $55 · 1 litro $100</p>
+      <div style="height:10px"></div>
+      <div class="badge">Estilo: Claro • Tropical</div>
+      <div style="height:10px"></div>
+      <div class="divider"></div>
+      <h4>Cómo funciona el QR</h4>
+      <p class="subtle">Escanea para abrir este menú en el navegador del cliente. El QR apunta a la URL donde subas este archivo.</p>
+      <div style="height:12px"></div>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <button class="btn" onclick="printMenu()">Imprimir / Guardar PDF</button>
+        <button class="btn" onclick="downloadHTML()">Descargar HTML</button>
+      </div>
+      <div class="divider"></div>
+      <h4>Contacto</h4>
+      <p class="subtle">Haz clic en reservar para abrir WhatsApp.</p>
+    </div>
+
+    <div style="height:12px"></div>
+    <div class="card">
+      <h4>Notas</h4>
+      <p class="subtle">Puedes editar el archivo HTML (variable <code>WHATSAPP_NUMBER</code>) dentro para añadir tu número, o subirlo a cualquier hosting gratuito.</p>
+    </div>
+  </aside>
+</div>
+
+  </main>  <footer>
+    <div class="qr-wrap">
+      <div class="qr"><img id="qrimg" alt="QR" style="width:64px;height:64px;border-radius:6px"/></div>
+      <div>
+        <div style="font-weight:800">Menú Serendipia</div>
+        <div class="subtle">Escanea para abrir en celular</div>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="whatsapp" id="whatsappBtn" href="#" target="_blank">WhatsApp</a>
+      <button class="download" onclick="downloadHTML()">Descargar HTML</button>
+    </div>
+  </footer>  <script>
+    // === CONFIG (edita aquí si subes el archivo) ===
+    const WHATSAPP_NUMBER = '521XXXXXXXXXX'; // formato internacional sin signos, e.g. 5215512345678
+    const WHATSAPP_MESSAGE = encodeURIComponent('Hola! Quiero hacer una reserva / pedido desde Serendipia.');
+
+    // Set whatsapp link
+    function openWhatsApp(){
+      const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + WHATSAPP_MESSAGE;
+      window.open(url,'_blank');
+    }
+    document.getElementById('whatsappBtn').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + WHATSAPP_MESSAGE;
+
+    // Scroll helper
+    function scrollToCategory(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    // Generate QR pointing to current page (useful cuando lo subas)
+    function setQR(){
+      try{
+        const href = window.location.href;
+        const qr = 'https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=' + encodeURIComponent(href) + '&choe=UTF-8';
+        document.getElementById('qrimg').src = qr;
+      }catch(e){console.warn(e)}
+    }
+    setQR();
+
+    // Print as PDF
+    function printMenu(){
+      window.print();
+    }
+
+    // Download HTML (self file)
+    function downloadHTML(){
+      const html = '<!doctype html>' + document.documentElement.outerHTML;
+      const blob = new Blob([html],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'serendipia-menu.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Accessibility: allow tapping images to view larger (simple)
+    document.querySelectorAll('.thumb').forEach(el=>el.addEventListener('click',()=>{
+      const url = el.style.backgroundImage.slice(5,-2);
+      window.open(url,'_blank');
+    }));
+  </script></body>
+</html>
